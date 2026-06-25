@@ -2,15 +2,17 @@
 
 namespace App;
 
+use App\Hooks\InitHook;
+use App\Hooks\AssetsHook;
+use App\Hooks\TemplateHook;
+
 class Plugin
 {
     public function boot(): void
     {
-        add_action('init', [$this, 'init']);
-    }
 
-    public function init(): void
-    {
-        // Your app starts here
+        (new InitHook())->register();
+        (new TemplateHook())->register();
+        // new AssetsHook()->register();
     }
 }
